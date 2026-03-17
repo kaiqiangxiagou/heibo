@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐 | 专属祝福网页</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+
+            .confetti {
+                position: absolute;
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                animation: confetti-fall 5s ease-in-out infinite;
+            }
+
+            .text-shadow-glow {
+                text-shadow: 0 0 10px rgba(255, 193, 7, 0.8), 0 0 20px rgba(255, 193, 7, 0.5);
+            }
+
+            .rotate-slow {
+                animation: rotate 10s linear infinite;
+            }
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+        theme: {
+        extend: {
+        colors: {
+        birthday: {
+        gold: '#FFC107', pink: '#FF69B4', light: '#FFF8E1', dark: '#8B4513'
+        }
+        },
+        fontFamily: {
+        birthday: ['Comic Sans MS', 'cursive', 'sans-serif'],
+        },
+        }
+        }
+        }
+    </script>
+</head>
+<body class="font-birthday bg-birthday-light min-h-screen overflow-x-hidden">
+
+    <div id="confetti-container" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></div>
+
+    <nav class="bg-white/80 backdrop-blur-sm shadow-md fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-birthday-gold font-bold text-xl md:text-2xl text-shadow-glow">
+                <i class="fas fa-birthday-cake mr-2"></i>生日快乐
+            </h1>
+            <div class="flex space-x-4">
+                <a href="#countdown" class="text-gray-700 hover:text-birthday-pink transition-colors">倒计时</a>
+                <a href="#gallery" class="text-gray-700 hover:text-birthday-pink transition-colors">生日相册</a>
+                <a href="#wish" class="text-gray-700 hover:text-birthday-pink transition-colors">祝福墙</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-24 pb-16 md:pt-32 md:pb-24 relative">
+        <div class="container mx-auto px-4 text-center">
+            <div class="inline-block mb-6">
+                <img src="https://picsum.photos/200/200" alt="生日头像" class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-birthday-gold shadow-lg rotate-slow">
+            </div>
+            <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-bold text-birthday-gold mb-4 animate-pulse">
+                李雯，生日快乐！🎂
+            </h1>
+            <p class="text-xl md:text-2xl text-birthday-dark mb-8 max-w-2xl mx-auto">
+                愿你的每一天都像生日这般美好，平安喜乐，万事胜意！
+            </p>
+        </div>
+    </header>
+
+    <section id="countdown" class="py-16 bg-white/70 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-birthday-gold mb-4">生日倒计时</h2>
+                <p class="text-birthday-dark max-w-xl mx-auto">距离李雯的生日还有...</p>
+            </div>
+            <div class="flex justify-center gap-4 md:gap-8 flex-wrap">
+                <div class="bg-birthday-gold/10 rounded-xl p-4 md:p-6 w-24 md:w-32 text-center">
+                    <div id="days" class="text-3xl md:text-5xl font-bold text-birthday-gold mb-2">00</div>
+                    <div class="text-birthday-dark font-medium">天</div>
+                </div>
+                <div class="bg-birthday-gold/10 rounded-xl p-4 md:p-6 w-24 md:w-32 text-center">
+                    <div id="hours" class="text-3xl md:text-5xl font-bold text-birthday-gold mb-2">00</div>
+                    <div class="text-birthday-dark font-medium">时</div>
+                </div>
+                <div class="bg-birthday-gold/10 rounded-xl p-4 md:p-6 w-24 md:w-32 text-center">
+                    <div id="minutes" class="text-3xl md:text-5xl font-bold text-birthday-gold mb-2">00</div>
+                    <div class="text-birthday-dark font-medium">分</div>
+                </div>
+                <div class="bg-birthday-gold/10 rounded-xl p-4 md:p-6 w-24 md:w-32 text-center">
+                    <div id="seconds" class="text-3xl md:text-5xl font-bold text-birthday-gold mb-2">00</div>
+                    <div class="text-birthday-dark font-medium">秒</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-birthday-gold mb-4">生日美好瞬间</h2>
+                <p class="text-birthday-dark max-w-xl mx-auto">上传你的照片，记录每一个值得珍藏的美好时刻</p>
+                <div class="max-w-xl mx-auto mt-6">
+                    <label for="imageUpload" class="inline-block px-6 py-3 bg-birthday-pink text-white rounded-lg cursor-pointer hover:bg-birthday-pink/90 shadow-md transition-all">
+                        <i class="fas fa-upload mr-2"></i> 选择照片上传
+                    </label>
+                    <input type="file" id="imageUpload" accept="image/*" multiple class="hidden">
+                    <p class="text-sm text-gray-500 mt-2">支持多选图片，自动永久保存</p>
+                </div>
+            </div>
+            <div id="photoGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"></div>
+        </div>
+    </section>
+
+    <section id="wish" class="py-16 bg-white/70 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-birthday-gold mb-4">生日祝福墙</h2>
+                <p class="text-birthday-dark max-w-xl mx-auto">写下你的祝福，永久保存</p>
+            </div>
+
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-6 md:p-8 mb-8">
+                <form id="wishForm" class="space-y-4">
+                    <div>
+                        <label for="wishName" class="block text-birthday-dark font-medium mb-2">你的名字</label>
+                        <input type="text" id="wishName" class="w-full px-4 py-2 border border-birthday-gold/30 rounded-lg focus:ring-2 focus:ring-birthday-pink focus:border-birthday-pink outline-none" placeholder="请输入你的名字">
+                    </div>
+                    <div>
+                        <label for="wishContent" class="block text-birthday-dark font-medium mb-2">生日祝福</label>
+                        <textarea id="wishContent" rows="4" class="w-full px-4 py-2 border border-birthday-gold/30 rounded-lg focus:ring-2 focus:ring-birthday-pink focus:border-birthday-pink outline-none" placeholder="写下你的生日祝福..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-birthday-gold text-white rounded-lg hover:bg-birthday-gold/90 transition-colors shadow-md">
+                        <i class="fas fa-star mr-2"></i> 送上祝福
+                    </button>
+                </form>
+            </div>
+
+            <div id="wishList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+        </div>
+    </section>
+
+    <footer class="bg-birthday-dark text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="mb-4">🎂 愿李雯想要的都得到，得到的都美好 🎂</p>
+            <p class="text-sm text-white/70">&copy; 2026 生日祝福网页 | 祝李雯生日快乐</p>
+        </div>
+    </footer>
+
+    <script>
+        // 彩屑
+        function createConfetti() {
+        const container = document.getElementById('confetti-container');
+        const colors = ['#FFC107', '#FF69B4', '#8B4513', '#FFEB3B', '#E91E63', '#9C27B0'];
+        container.innerHTML = '';
+        for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = `${Math.random() * 100}vw`;
+        confetti.style.top = `${Math.random() * -100}px`;
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = `${Math.random() * 5}s`;
+        confetti.style.animationDuration = `${5 + Math.random() * 10}s`;
+        confetti.style.width = `${5 + Math.random() * 15}px`;
+        confetti.style.height = confetti.style.width;
+        container.appendChild(confetti);
+        }
+        }
+        window.addEventListener('load', createConfetti);
+        setInterval(createConfetti, 15000);
+
+        // 倒计时
+        function updateCountdown() {
+        const birthday = new Date(2026, 2, 21);
+        const today = new Date();
+        if (today > birthday) birthday.setFullYear(birthday.getFullYear() + 1);
+        const diff = birthday - today;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('days').textContent = days.toString().padStart(2, '0');
+        document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 本地存储
+        const STORAGE_KEY_PHOTOS = 'birthday_photos';
+        const STORAGE_KEY_WISHES = 'birthday_wishes';
+
+        function getLocalData(key) {
+        const data = localStorage.getItem(key);
+        return data ? JSON.parse(data) : [];
+        }
+
+        function saveLocalData(key, data) {
+        localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        // 相册
+        const imageUpload = document.getElementById('imageUpload');
+        const photoGrid = document.getElementById('photoGrid');
+        let photos = getLocalData(STORAGE_KEY_PHOTOS);
+
+        function renderPhotos() {
+        photoGrid.innerHTML = '';
+        photos.forEach((base64, index) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all hover:scale-105 relative';
+        card.innerHTML = `
+        <img src="${base64}" class="w-full h-48 object-cover">
+        <button onclick="deletePhoto(${index})" class="absolute top-2 right-2 w-8 h-8 bg-red-500/80 text-white rounded-full flex items-center justify-center hover:bg-red-600">
+        <i class="fas fa-times"></i>
+        </button>
+        `;
+        photoGrid.appendChild(card);
+        });
+        }
+
+        imageUpload.addEventListener('change', function(e) {
+        const files = e.target.files;
+        if (!files.length) return;
+        let count = 0;
+        for (const file of files) {
+        if (!file.type.startsWith('image/')) continue;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+        photos.unshift(e.target.result);
+        saveLocalData(STORAGE_KEY_PHOTOS, photos);
+        renderPhotos();
+        count++;
+        if (count === files.length) alert(`成功上传并保存 ${count} 张照片！`);
+        };
+        reader.readAsDataURL(file);
+        }
+        });
+
+        function deletePhoto(index) {
+        photos.splice(index, 1);
+        saveLocalData(STORAGE_KEY_PHOTOS, photos);
+        renderPhotos();
+        }
+
+        // 祝福墙 + 名字 + 删除功能
+        const wishForm = document.getElementById('wishForm');
+        const wishList = document.getElementById('wishList');
+        let wishes = getLocalData(STORAGE_KEY_WISHES);
+
+        function renderWishes() {
+        wishList.innerHTML = '';
+        wishes.forEach((wish, index) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl shadow-md p-6 border-l-4 border-birthday-pink hover:shadow-lg transition-all relative';
+        card.innerHTML = `
+        <button onclick="deleteWish(${index})" class="absolute top-3 right-3 w-7 h-7 bg-red-500/80 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors">
+        <i class="fas fa-times text-sm"></i>
+        </button>
+        <div class="flex justify-between items-start mb-3">
+        <h3 class="font-bold text-birthday-dark">${wish.name}</h3>
+        <span class="text-xs text-gray-500">${wish.date}</span>
+        </div>
+        <p class="text-gray-700">${wish.content}</p>
+        `;
+        wishList.appendChild(card);
+        });
+        }
+
+        wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('wishName').value.trim();
+        const content = document.getElementById('wishContent').value.trim();
+
+        if (!name) { alert('请输入你的名字！'); return; }
+        if (!content) { alert('请填写生日祝福！'); return; }
+
+        const date = new Date();
+        const dateStr = `${date.getFullYear()}-${(date.getMonth()+1).toString().padStart(2,0)}-${date.getDate().toString().padStart(2,0)}`;
+
+        wishes.unshift({
+        name: name,
+        content: content,
+        date: dateStr
+        });
+
+        saveLocalData(STORAGE_KEY_WISHES, wishes);
+        renderWishes();
+        wishForm.reset();
+        alert('祝福已成功保存！');
+        });
+
+        // 删除祝福
+        function deleteWish(index) {
+        if(confirm('确定要删除这条祝福吗？')){
+        wishes.splice(index, 1);
+        saveLocalData(STORAGE_KEY_WISHES, wishes);
+        renderWishes();
+        }
+        }
+
+        // 初始化
+        window.addEventListener('load', () => {
+        renderPhotos();
+        renderWishes();
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+        });
+        });
+    </script>
+</body>
+</html>
